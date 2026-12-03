@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Buses</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🚌 Available Buses</h1>
+
+        <nav>
+            <a href="/">🏠 Home</a> |
+            <a href="/login">Login</a> |
+            <a href="/signup">Signup</a>
+        </nav>
+        <br><br>
+
+        {% if bus %}
+            <table border="1" cellpadding="10" cellspacing="0">
+                <tr>
+                    <th>ID</th>
+                    <th>Bus Name</th>
+                    <th>Source</th>
+                    <th>Destination</th>
+                    <th>Total Seats</th>
+                    <th>Action</th>
+                </tr>
+                {% for b in bus %}
+                <tr>
+                    <td>{{ b.bus_id }}</td>
+                    <td>{{ b.bus_name }}</td>
+                    <td>{{ b.source }}</td>
+                    <td>{{ b.destination }}</td>
+                    <td>{{ b.total_seats }}</td>
+                    <td><a href="/book/{{ b.bus_id }}">Book Now</a></td>
+                </tr>
+                {% endfor %}
+            </table>
+        {% else %}
+            <p>No buses found in the database.</p>
+        {% endif %}
+    </div>
+</body>
+</html>
+
